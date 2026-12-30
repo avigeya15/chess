@@ -486,10 +486,10 @@
                         <p class="section-intro">Детайлен преглед на завоюваните отличия в кариерата на Авигея Василева. Изберете турнир за кратък обзор.</p>
                     </div>
 
-                    <div class="rating-card" aria-label="FIDE рейтинги за септември 2026">
-                        <div class="rating"><strong>1537</strong><span>Standard</span></div>
-                        <div class="rating"><strong>1677</strong><span>Rapid</span></div>
-                        <div class="rating"><strong>1554</strong><span>Blitz</span></div>
+                    <div class="rating-card" id="rating-card" aria-label="FIDE рейтинги">
+                        <div class="rating"><strong id="rating-standard">1537</strong><span>Standard</span></div>
+                        <div class="rating"><strong id="rating-rapid">1635</strong><span>Rapid</span></div>
+                        <div class="rating"><strong id="rating-blitz">1554</strong><span>Blitz</span></div>
                     </div>
                     <p style="margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#777">FIDE рейтинг • октомври 2026</p>
                 </div>
@@ -631,7 +631,7 @@ const dipData = [
         ];
 
 const othersData = [
-            { date: "28.12.2026", title: "Коледен Блиц Фест - Купа "Славия" ", details: "I категория до 12г. • София", place: "III място" },
+            { date: "28.12.2026", title: "Коледен Блиц Фест - Купа „Славия“", details: "I категория до 12г. • София", place: "III място" },
             { date: "20.12.2026", title: "Купа „Милениум“", details: "I категория до 12г. • София", place: "III място" },
             { date: "28-29.11.2026", title: "Купа Плевен - класически шах ", details: "I категория момичета до 12 години • Плевен", place: "II място" },
             { date: "21.11.2026", title: "Praha - 109. PORG Open A (U20) ", details: "I категория до 12 години • Прага", place: "III място" },
@@ -748,6 +748,7 @@ const othersData = [
             document.getElementById('count-bronze').textContent = counts.bronze;
             document.getElementById('count-total').textContent = all.length;
             document.getElementById('hero-total').textContent = all.length;
+            document.getElementById('hero-total').textContent = all.length;
         }
 
         function openAchievement(item) {
@@ -843,6 +844,25 @@ const othersData = [
         updateStats();
         activateTab('dip');
         document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script>
+        // FIDE rating auto-update: rating.json is refreshed monthly by GitHub Actions.
+        fetch('rating.json')
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+                if (!d) return;
+                const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+                set('rating-standard', d.standard);
+                set('rating-rapid', d.rapid);
+                set('rating-blitz', d.blitz);
+                const card = document.getElementById('rating-card');
+                if (card && d.list) {
+                    const [y, m] = d.list.split('-');
+                    const months = ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+                    card.setAttribute('aria-label', 'FIDE рейтинги за ' + months[Number(m) - 1] + ' ' + y);
+                }
+            })
+            .catch(() => {});
     </script>
 </body>
 </html>
