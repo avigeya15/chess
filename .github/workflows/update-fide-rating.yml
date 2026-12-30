@@ -1,0 +1,33 @@
+name: Update FIDE rating
+
+on:
+  schedule:
+    # 12:15 UTC on the 1st and 2nd of each month = afternoon in Sofia
+    # (14:15 winter / 15:15 summer). FIDE publishes on the 1st;
+    # the 2nd run is a retry in case the list is late.
+    - cron: "15 12 1,2 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update-rating:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download FIDE list and update rating.json
+        run: python3 scripts/update_rating.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- rating.json; then
+            echo "Rating unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rating.json
+          git commit -m "chore: update FIDE rating [skip ci]"
+          git push
