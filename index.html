@@ -492,7 +492,7 @@
                         <div class="rating"><strong id="rating-rapid">1635</strong><span>Rapid</span></div>
                         <div class="rating"><strong id="rating-blitz">1554</strong><span>Blitz</span></div>
                     </div>
-                    <p style="margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#777">FIDE рейтинг • октомври 2026</p>
+                    <p style="margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#777" id="rating-list-label">FIDE рейтинг</p>
                 </div>
 
                 <div class="tabs reveal" role="tablist" aria-label="Категории турнири">
@@ -818,6 +818,8 @@
                     const [y, m] = d.list.split('-');
                     const months = ['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
                     card.setAttribute('aria-label', 'FIDE рейтинги за ' + months[Number(m) - 1] + ' ' + y);
+                    const label = document.getElementById('rating-list-label');
+                    if (label) label.textContent = 'FIDE рейтинг • ' + months[Number(m) - 1] + ' ' + y;
                 }
             })
             .catch(() => {});
