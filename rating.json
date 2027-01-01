@@ -1,1 +1,10 @@
-{"blitz":1554,"fide_id":2961547,"list":"2026-12","name":"Vasileva, Avigeya","rapid":1635,"source":"https://ratings.fide.com/profile/2961547","standard":1537,"updated":"2026-12-30"}
+{
+  "fide_id": 2961547,
+  "name": "Vasileva, Avigeya",
+  "standard": 1487,
+  "rapid": 1679,
+  "blitz": 1594,
+  "list": "2027-01",
+  "updated": "2027-01-01",
+  "source": "https://ratings.fide.com/profile/2961547"
+}
